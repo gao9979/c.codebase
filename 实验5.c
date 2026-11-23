@@ -3,20 +3,20 @@
 typedef int DataType;
 typedef struct LinkStack
 {
-    DataType data;//Êı¾İÓò
-    struct LinkStack*next;//Ö¸ÕëÓò
+    DataType data;//æ•°æ®åŸŸ
+    struct LinkStack*next;//æŒ‡é’ˆåŸŸ
 }LinkStack;
-//1.³õÊ¼»¯
+//1.åˆå§‹åŒ–
 void InitStack(LinkStack**s)
 {
     *s=NULL;
 }
-//2.ÅĞ¶ÏÕ»¿Õ
+//2.åˆ¤æ–­æ ˆç©º
 int StackEmpty(LinkStack*s)
 {
     return s==NULL;
 }
-//3.ÈëÕ»
+//3.å…¥æ ˆ
 int Push(LinkStack**s,DataType e)
 {
     LinkStack*p=(LinkStack*)malloc(sizeof(LinkStack));
@@ -27,7 +27,7 @@ int Push(LinkStack**s,DataType e)
     *s=p;
     return 1;
 }
-//4.³öÕ»
+//4.å‡ºæ ˆ
 int Pop(LinkStack**s,DataType*e)
 {
     if(StackEmpty(*s))
@@ -38,7 +38,7 @@ int Pop(LinkStack**s,DataType*e)
     free(p);
     return 1;
 }
-//5.»ñÈ¡Õ»¶¥ÔªËØ
+//5.è·å–æ ˆé¡¶å…ƒç´ 
 int GetTop(LinkStack*s,DataType*e)
 {
     if(StackEmpty(s))
@@ -86,11 +86,11 @@ int BracketCheck(char str[])
 int main(void)
 {
     char buf[100];
-    printf("ÇëÊäÈëÀ¨ºÅ´®:");
+    printf("è¯·è¾“å…¥æ‹¬å·ä¸²:");
     scanf("%s",buf);
     if(BracketCheck(buf))
-      printf("À¨ºÅÆ¥ÅäÓĞĞ§\n");
+      printf("æ‹¬å·åŒ¹é…æœ‰æ•ˆ\n");
     else
-      printf("À¨ºÅÆ¥ÅäÎŞĞ§\n");
+      printf("æ‹¬å·åŒ¹é…æ— æ•ˆ\n");
     return 0;
 }
